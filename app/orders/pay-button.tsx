@@ -1,6 +1,8 @@
 "use client";
 
+import { openBoldCheckout } from "@/lib/bold-checkout";
 import { canPay } from "@/lib/can-pay";
+import type { CheckoutConfig } from "@/lib/checkout-config";
 import type { Order } from "@/lib/order";
 import { createPaymentKey, startPayment } from "@/lib/payment-api";
 import { loginPath } from "@/lib/return-path";
@@ -28,17 +30,27 @@ export function PayButton({ apiOriginUrl, order, returnPath }: PayButtonProps) {
     setPending(true);
     setProblem(null);
     const result = await startPayment(apiOriginUrl, { orderId: order.id, idempotencyKey: key });
-    setPending(false);
     if (result.ok) {
       keyRef.current = null;
+      await openCheckout(result.checkout);
       return;
     }
+    setPending(false);
     if (result.code !== "network") keyRef.current = null;
     if (result.code === "unauthorized") {
       router.replace(loginPath(returnPath));
       return;
     }
     setProblem(result.message);
+  }
+
+  async function openCheckout(checkout: CheckoutConfig): Promise<void> {
+    try {
+      await openBoldCheckout(checkout);
+    } catch {
+      setProblem("No se pudo abrir el pago. Inténtalo de nuevo.");
+    }
+    setPending(false);
   }
 
   return (
