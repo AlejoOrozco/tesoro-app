@@ -6,6 +6,7 @@ import { loginPath } from "@/lib/return-path";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { OrderDenied, OrderLoading, OrderProblem, OrderScreen } from "../order-screen";
+import { PayButton } from "../pay-button";
 import { OrderSummary } from "../order-summary";
 import { useClientGate } from "../use-client-gate";
 
@@ -50,6 +51,7 @@ export function OrderDetailPanel({ apiOriginUrl, orderId }: OrderDetailPanelProp
   return (
     <OrderScreen title="Pedido">
       <OrderSummary order={order} />
+      <PayButton apiOriginUrl={apiOriginUrl} order={order} returnPath={returnPath} />
     </OrderScreen>
   );
 }

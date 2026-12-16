@@ -8,6 +8,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { OrderDenied, OrderLoading, OrderProblem, OrderScreen } from "../../../orders/order-screen";
+import { PayButton } from "../../../orders/pay-button";
 import { OrderSummary } from "../../../orders/order-summary";
 import { useClientGate } from "../../../orders/use-client-gate";
 import styles from "../../../orders/order.module.css";
@@ -51,6 +52,7 @@ export function ConfirmationPanel({ apiOriginUrl, orderId }: ConfirmationPanelPr
   return (
     <OrderScreen title="Pedido confirmado">
       <OrderSummary order={order} />
+      <PayButton apiOriginUrl={apiOriginUrl} order={order} returnPath={returnPath} />
       <Link className={styles.action} href={`/orders/${order.id}`}>Ver el pedido</Link>
     </OrderScreen>
   );
