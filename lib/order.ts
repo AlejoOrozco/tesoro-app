@@ -17,6 +17,7 @@ export interface Order {
   readonly addressLine: string;
   readonly orderStatus: string;
   readonly paymentStatus: string;
+  readonly paymentProgress: string;
   readonly shippingStatus: string;
   readonly total: number;
   readonly holdExpiresAt: string;
@@ -91,11 +92,14 @@ export function readOrder(value: unknown): Order | null {
   const addressLine = readRequiredText(value, "addressLine");
   const orderStatus = readRequiredText(value, "orderStatus");
   const paymentStatus = readRequiredText(value, "paymentStatus");
+  const paymentProgress = readRequiredText(value, "paymentProgress");
   const shippingStatus = readRequiredText(value, "shippingStatus");
   const total = readWholeNumber(value, "total");
   const holdExpiresAt = readRequiredText(value, "holdExpiresAt");
   const placedAt = readRequiredText(value, "placedAt");
-  if (!id || !city || !addressLine || !orderStatus || !paymentStatus || !shippingStatus) return null;
+  if (!id || !city || !addressLine || !orderStatus || !paymentStatus || !paymentProgress || !shippingStatus) {
+    return null;
+  }
   if (total === null || !holdExpiresAt || !placedAt) return null;
   const items: OrderItem[] = [];
   for (const item of value.items) {
@@ -103,7 +107,19 @@ export function readOrder(value: unknown): Order | null {
     if (!line) return null;
     items.push(line);
   }
-  return { id, city, addressLine, orderStatus, paymentStatus, shippingStatus, total, holdExpiresAt, placedAt, items };
+  return {
+    id,
+    city,
+    addressLine,
+    orderStatus,
+    paymentStatus,
+    paymentProgress,
+    shippingStatus,
+    total,
+    holdExpiresAt,
+    placedAt,
+    items,
+  };
 }
 
 export function readOrderList(value: unknown): readonly Order[] | null {

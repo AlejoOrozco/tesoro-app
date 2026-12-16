@@ -81,7 +81,7 @@ function OrderRow({ order }: { readonly order: Order }) {
   return (
     <li className={styles.orderRow}>
       <Link href={`/orders/${order.id}`}>{formatOrderDate(order.placedAt)}</Link>
-      <p className={styles.hint}>{order.city} · {order.orderStatus} · {order.paymentStatus} · {order.shippingStatus}</p>
+      <p className={styles.hint}>{order.city} · {order.orderStatus} · {order.paymentStatus} · {order.paymentProgress} · {order.shippingStatus}</p>
       <p className={styles.amount}>{formatCop(order.total)}</p>
     </li>
   );

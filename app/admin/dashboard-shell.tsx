@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSyncExternalStore, type ReactElement, type ReactNode } from "react";
 import diamond from "../../DiamondGoldNoBackground.png";
+import logo from "../../LogoGoldNoBackground.png";
 import "./dashboard.css";
 import { DashboardIcon, PanelIcon } from "./dashboard-icons";
 import { DASHBOARD_SECTIONS, isDashboardSectionActive } from "./dashboard-nav";
@@ -44,8 +45,7 @@ function DashboardHeader({ wwwOriginUrl, email, isSigningOut, onSignOut }: Heade
   return (
     <header className="dashboard-header">
       <a className="dashboard-brand" href={wwwOriginUrl}>
-        <img src={diamond.src} alt="" />
-        <strong>Tesoro</strong>
+        <img src={logo.src} alt="Tesoro Global" />
       </a>
       <div className="dashboard-header-actions">
         {email ? <span className="hint">{email}</span> : null}

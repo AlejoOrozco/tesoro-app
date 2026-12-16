@@ -33,6 +33,7 @@ export function OrderSummary({ order }: { readonly order: Order }) {
       <div className={styles.statuses}>
         <span className={styles.status}>Pedido: {order.orderStatus}</span>
         <span className={styles.status}>Pago: {order.paymentStatus}</span>
+        <span className={styles.status}>Cobro: {order.paymentProgress}</span>
         <span className={styles.status}>Envío: {order.shippingStatus}</span>
       </div>
       <p className={styles.hint}>Hecho el {formatOrderDate(order.placedAt)}</p>
