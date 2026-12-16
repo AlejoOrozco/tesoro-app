@@ -9,6 +9,7 @@ import { OrderDenied, OrderLoading, OrderProblem, OrderScreen } from "../order-s
 import { PayButton } from "../pay-button";
 import { OrderSummary } from "../order-summary";
 import { useClientGate } from "../use-client-gate";
+import { usePaymentRefresh } from "../use-payment-refresh";
 
 interface OrderDetailPanelProps {
   readonly apiOriginUrl: string;
@@ -40,6 +41,15 @@ export function OrderDetailPanel({ apiOriginUrl, orderId }: OrderDetailPanelProp
       isCurrent = false;
     };
   }, [apiOriginUrl, gate.status, orderId, returnPath, router]);
+
+  usePaymentRefresh(
+    apiOriginUrl,
+    orderId,
+    order,
+    gate.status === "ready" && isOrderId(orderId),
+    returnPath,
+    setOrder,
+  );
 
   if (gate.status === "loading" || (gate.status === "ready" && isOrderId(orderId) && !order && !problem && !denied)) {
     return <OrderLoading />;
